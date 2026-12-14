@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Read My Book: privacy policy</title>
+<style>
+  :root {
+    --bg: #F4EEE3; --surface: #FCF9F1; --text: #1E1A13; --muted: #6E6456;
+    --accent: #9A7738; --rule: #E9E1D0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #08080C; --surface: #121218; --text: #F0E9DB; --muted: #A7A08F;
+      --accent: #C9A96A; --rule: #1C1C24;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 .5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  p, ul { margin: .5rem 0 1rem; }
+  li { margin: .35rem 0; }
+  .meta { color: var(--muted); margin: 0 0 1.5rem; }
+  .summary { background: var(--surface); border-radius: 12px; padding: .75rem 1.25rem; }
+  /* Text colour, gold underline: the light theme's gold is 3.6:1 on the page, under AA for text. */
+  a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 2px; }
+  code { font-size: .95em; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .975rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--rule); }
+  th { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Read My Book: privacy policy</h1>
+<p class="meta">Last updated: 13 December 2026</p>
+
+<p>Read My Book is an Android app for reading public-domain books and PDFs you import, read aloud by your
+phone's own text-to-speech. It is made by Rayen Gharbi.
+This page explains what the app keeps on your phone, what it sends over the internet, and how to delete it.</p>
+
+<div class="summary">
+<ul>
+  <li>No account and no sign-in.</li>
+  <li>No ads, no analytics, no crash reporting, no tracking.</li>
+  <li>The text of your imported PDFs, your reading positions and your settings stay on your phone, and in your own
+    Google backup if backup is on. We never receive them.</li>
+  <li>The app goes online only to get the book catalog, book texts and covers, and to check whether you are
+    online.</li>
+</ul>
+</div>
+
+<h2>What stays on your phone</h2>
+<ul>
+  <li><strong>Imported PDFs.</strong> When you choose a PDF, the app reads it on your phone and keeps the text it
+    finds, with a title taken from the file name. The app itself never sends the PDF or its text anywhere (see
+    Reading aloud and Backups below). To read it, the app copies the PDF into its cache folder and deletes that copy
+    as soon as the text has been read.</li>
+  <li><strong>Books from the catalog.</strong> The book list, and the text of each book you open, are saved so you
+    can browse and read offline. Cover pictures are kept in the cache folder; a list of their web addresses is kept
+    in the app's storage.</li>
+  <li><strong>Prepared copies.</strong> To open books quickly, the app saves each book it has laid out (its chapters
+    and paragraphs). It keeps at most 64 MB of these and deletes the oldest first.</li>
+  <li><strong>Your reading and settings.</strong> Where you are in each book and when you last read it, your
+    playlists, the reading and voice settings (speed, pitch, voice, text size), and your other app settings (theme,
+    language, sound, vibration, reduced motion, delete confirmations).</li>
+</ul>
+<p>This data is stored in the app's private storage, which other apps cannot read.</p>
+
+<h2>What goes over the internet</h2>
+<p>The app connects to these services only:</p>
+<table>
+  <thead><tr><th scope="col">Service</th><th scope="col">Why</th></tr></thead>
+  <tbody>
+    <tr><td>Our catalog server, <code>particle-reader-server.onrender.com</code>, hosted by Render</td>
+      <td>The list of books, and a book's text the first time you open it.</td></tr>
+    <tr><td>A Project Gutenberg mirror, <code>gutenberg.pglaf.org</code></td>
+      <td>Book covers, and a book's text if our server cannot give it.</td></tr>
+    <tr><td>Open Library's covers, <code>covers.openlibrary.org</code>, which sends the app on to the Internet Archive
+      (<code>archive.org</code>) for the picture; both are run by the Internet Archive</td>
+      <td>Covers for a few books.</td></tr>
+  </tbody>
+</table>
+<p>Every web connection the app makes is encrypted (HTTPS); the app never uses plain http.</p>
+<p>Like any website, each of these services sees your internet (IP) address and which book or cover was asked for.
+The app sends nothing else: no name, no account, no device identifier, nothing about your PDFs or your reading.
+Our catalog server has no accounts and keeps nothing about you except a short request log: the time, the web address
+requested (which names the book) and possibly your IP address. Its host, Render, keeps that log for 7
+days. The Gutenberg mirror, Open Library and the Internet Archive are run by others, under their own privacy
+policies.</p>
+<p><strong>Checking for the internet.</strong> While the app runs, it looks up the name <code>one.one.one.one</code>
+every 5 seconds to tell whether you are online, so it can show an offline notice. The app never connects to that
+address: your phone's DNS provider answers the lookup, asking Cloudflare's name servers when it needs to. The lookup
+carries no information about you.</p>
+
+<h2>Reading aloud</h2>
+<p>Narration uses the text-to-speech engine installed on your phone, the one chosen in Android's settings. The app
+passes each sentence to that engine on your phone and sends no text anywhere itself. Some engines can use online
+voices; whether yours does is decided by that engine and its settings, under its maker's privacy policy.</p>
+<p>While a book is read aloud, its title, author, your place in it and its cover can appear in the notification, on
+the lock screen and on connected devices such as a car or a watch, like any audio app. For an imported PDF, the title
+is its file name.</p>
+
+<h2>Backups</h2>
+<p>If backup is on for your phone, Android may include the app's data in your Google backup (Android's Auto Backup):
+your reading positions, settings and playlists, and the text of your imported PDFs. What the app can download or
+rebuild is left out: the catalog's book list and texts, the prepared copies and the covers. That keeps the backup
+small; Android stops backing up an app that holds more than 25 MB.</p>
+<p>Google keeps this backup in your Google account; on Android 9 and newer it is encrypted with your phone's screen
+lock, if you have set one (PIN, pattern or password). We cannot read it. You can turn backup off in your phone's
+settings. When you move to a new phone with Android's data-copy tool, the same data is copied across.</p>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>Internet</strong>, for the catalog, book texts and covers.</li>
+  <li><strong>Keep the phone awake</strong> and <strong>run a media service</strong>, so reading aloud continues with
+    the screen off or while you use other apps.</li>
+</ul>
+<p>The app does not ask for your contacts, location, camera, microphone or files. It opens a PDF only when you pick
+one in Android's file picker.</p>
+
+<h2>Deleting your data</h2>
+<ul>
+  <li><strong>One imported book:</strong> remove it from its page. This deletes everything the app kept about it: its
+    text, its library entry, its place in your playlists, its reading position and its prepared copy.</li>
+  <li><strong>Everything on this phone:</strong> in Android's settings, open Apps, then Read My Book, then Storage, and
+    tap Clear storage; or uninstall the app.</li>
+  <li><strong>Your Google backup</strong> is separate: it outlives uninstalling, and a new install can restore it.
+    Manage or delete it in your phone's backup settings or your Google account.</li>
+</ul>
+
+<h2>Changes</h2>
+<p>When the app changes what it stores, where it connects or where its books and covers come from, we update this
+page and the date at the top.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy: <a href="mailto:rayengharbi587+readmybook@gmail.com">rayengharbi587+readmybook@gmail.com</a>.</p>
+</main>
+</body>
+</html>
